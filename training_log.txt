@@ -1,0 +1,58 @@
+====================================================
+  Device   : TESLA T4 × 2
+  PyTorch  : 2.9.0+cu126
+  AMP      : FP16  |  channels_last : ON
+  Workers  : 4     |  DataParallel  : ON
+====================================================
+
+--- 📂 Loading & Normalising (train stats only) ---
+  ✅ cpm25: μ=33.6077  σ=52.2776
+  ✅ u10: μ=1.5476  σ=3.5471
+  ✅ v10: μ=0.1373  σ=2.9958
+  ✅ t2: μ=291.5939  σ=14.0668
+  Total samples : 2908
+
+--- ⏱  Profiling 1 epoch to select config ---
+  1-epoch wall time : 19.0s
+  Training budget   : 7.16h
+  → Selected        : T4x2-Full (width=48, layers=4, max_epochs=20)
+
+--- 🚀 Training : T4x2-Full | T4×2 | FP16 AMP ---
+  Ep 01/20  train=0.1353  val=0.2397  17s  elapsed=0.02h
+    💾 best weights cached in RAM
+  Ep 02/20  train=0.0232  val=0.0218  17s  elapsed=0.02h
+    💾 best weights cached in RAM
+  Ep 03/20  train=0.0064  val=0.0185  17s  elapsed=0.02h
+    💾 best weights cached in RAM
+  Ep 04/20  train=0.0052  val=0.0154  17s  elapsed=0.03h
+    💾 best weights cached in RAM
+  Ep 05/20  train=0.0040  val=0.0149  17s  elapsed=0.03h
+    💾 best weights cached in RAM
+  Ep 06/20  train=0.0034  val=0.0211  17s  elapsed=0.04h
+  Ep 07/20  train=0.0033  val=0.0118  17s  elapsed=0.04h
+    💾 best weights cached in RAM
+  Ep 08/20  train=0.0030  val=0.0117  17s  elapsed=0.05h
+    💾 best weights cached in RAM
+  Ep 09/20  train=0.0028  val=0.0113  17s  elapsed=0.05h
+    💾 best weights cached in RAM
+  Ep 10/20  train=0.0025  val=0.0118  17s  elapsed=0.06h
+  Ep 11/20  train=0.0024  val=0.0117  17s  elapsed=0.06h
+  Ep 12/20  train=0.0023  val=0.0115  17s  elapsed=0.07h
+  Ep 13/20  train=0.0023  val=0.0111  17s  elapsed=0.07h
+    💾 best weights cached in RAM
+  Ep 14/20  train=0.0021  val=0.0111  17s  elapsed=0.08h
+    💾 best weights cached in RAM
+  Ep 15/20  train=0.0020  val=0.0115  17s  elapsed=0.08h
+  Ep 16/20  train=0.0020  val=0.0117  17s  elapsed=0.08h
+  Ep 17/20  train=0.0019  val=0.0115  17s  elapsed=0.09h
+  Ep 18/20  train=0.0019  val=0.0115  17s  elapsed=0.09h
+    ⏹  early stopping
+
+Best val=0.0111 | T4x2-Full | elapsed=0.09h
+
+--- 🔮 Batched Inference (batch=64, 996 samples × 16 steps) ---
+Inference complete in 35.5s  |  elapsed=0.12h
+
+✅ Done.
+   Predicted range : [17.37, 64.36]
+   Total wall time : 0.12h / 8.0h limit
